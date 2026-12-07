@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123b32" />
+  <title>KIP-Smart Budgeting</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">K</div>
+      <div><strong>KIP-SMART</strong><small>Budgeting App</small></div>
+    </div>
+    <nav>
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-page="allocation"><span>◫</span> Alokasi Dana</button>
+      <button class="nav-link" data-page="transactions"><span>⇄</span> Transaksi</button>
+      <button class="nav-link" data-page="reports"><span>▤</span> Laporan & Evaluasi</button>
+      <button class="nav-link" data-page="schedule"><span>▣</span> Jadwal Pencairan</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-note">Kelola dana semester dengan lebih terencana.</div>
+      <button class="nav-link" id="settingsBtn"><span>⚙</span> Pengaturan Dana</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div><p class="eyebrow">SISTEM INFORMASI KEUANGAN MAHASISWA</p><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="profile"><div class="avatar" id="avatar">M</div><div><strong id="profileName">Mahasiswa</strong><small>Penerima KIP-Kuliah</small></div></div>
+    </header>
+
+    <section class="page active" id="dashboard">
+      <div class="welcome">
+        <div><p class="eyebrow light">RINGKASAN KEUANGAN</p><h2 id="greeting">Halo, Mahasiswa! 👋</h2><p>Pantau penggunaan dana KIP-Kuliah agar tetap aman sampai akhir semester.</p></div>
+        <button class="btn btn-light" data-go="transactions">＋ Catat Transaksi</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon green">↗</span><p>Total Dana Semester</p><h3 id="totalFund">Rp0</h3><small>Dana yang kamu masukkan</small></article>
+        <article class="stat-card"><span class="stat-icon blue">◈</span><p>Sisa Saldo</p><h3 id="balance">Rp0</h3><small>Setelah seluruh transaksi</small></article>
+        <article class="stat-card"><span class="stat-icon orange">⇩</span><p>Total Pengeluaran</p><h3 id="totalExpense">Rp0</h3><small>Akumulasi pengeluaran</small></article>
+        <article class="stat-card"><span class="stat-icon purple">◎</span><p>Batas Aman Hari Ini</p><h3 id="safeToday">Rp0</h3><small>Estimasi maksimal pengeluaran</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-heading"><div><h3>Penggunaan Dana</h3><p>Perbandingan dana terpakai dan saldo tersisa</p></div><span class="pill" id="usagePercent">0% terpakai</span></div>
+          <div class="progress-track"><div class="progress-fill" id="usageBar"></div></div>
+          <div class="legend-row"><span><i class="dot dark"></i> Terpakai</span><strong id="usedLabel">Rp0</strong></div>
+          <div class="legend-row"><span><i class="dot pale"></i> Sisa dana</span><strong id="remainingLabel">Rp0</strong></div>
+        </article>
+        <article class="panel safe-panel">
+          <div class="panel-heading"><div><h3>Status Anggaran</h3><p>Pemantauan batas pengeluaran</p></div><span class="status-dot" id="statusDot"></span></div>
+          <div class="status-message" id="statusMessage">Anggaran kamu masih aman.</div>
+          <p class="muted" id="safeExplanation">Catat dana semester untuk mulai menggunakan fitur perhitungan.</p>
+          <button class="btn btn-outline" data-go="allocation">Atur Alokasi Dana</button>
+        </article>
+      </div>
+      <article class="panel">
+        <div class="panel-heading"><div><h3>Transaksi Terbaru</h3><p>Aktivitas keuangan yang terakhir dicatat</p></div><button class="text-btn" data-go="transactions">Lihat semua →</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jenis</th><th>Nominal</th></tr></thead><tbody id="recentRows"><tr><td colspan="5" class="empty">Belum ada transaksi.</td></tr></tbody></table></div>
+      </article>
+    </section>
+
+    <section class="page" id="allocation">
+      <div class="page-intro"><div><h2>Alokasi Dana Semester</h2><p>Atur pembagian dana agar kebutuhan utama tetap terpenuhi.</p></div></div>
+      <div class="content-grid allocation-grid">
+        <article class="panel">
+          <h3>Pengaturan Dana</h3><p class="muted">Masukkan total dana bantuan dan periode semester.</p>
+          <form id="fundForm" class="form-grid">
+            <label>Nama mahasiswa<input id="studentName" type="text" placeholder="Nama kamu" required /></label>
+            <label>Total dana semester (Rp)<input id="fundInput" type="number" min="0" step="1000" placeholder="Contoh: 6000000" required /></label>
+            <label>Tanggal mulai semester<input id="startDate" type="date" required /></label>
+            <label>Tanggal akhir semester<input id="endDate" type="date" required /></label>
+            <button class="btn btn-primary full" type="submit">Simpan Pengaturan</button>
+          </form>
+        </article>
+        <article class="panel">
+          <h3>Rencana Pembagian Dana</h3><p class="muted">Persentase awal dapat diubah sesuai kebutuhan.</p>
+          <form id="allocationForm">
+            <div class="allocation-item"><div><strong>Kebutuhan Pokok</strong><small>Makan, transportasi, kebutuhan harian</small></div><label><input type="number" min="0" max="100" id="pctNeeds" value="50"> %</label></div>
+            <div class="allocation-item"><div><strong>Keperluan Kuliah</strong><small>Buku, tugas, alat tulis, praktikum</small></div><label><input type="number" min="0" max="100" id="pctStudy" value="20"> %</label></div>
+            <div class="allocation-item"><div><strong>Tabungan</strong><small>Simpanan untuk kebutuhan mendatang</small></div><label><input type="number" min="0" max="100" id="pctSavings" value="15"> %</label></div>
+            <div class="allocation-item"><div><strong>Dana Darurat</strong><small>Cadangan untuk kondisi tidak terduga</small></div><label><input type="number" min="0" max="100" id="pctEmergency" value="15"> %</label></div>
+            <div class="allocation-total"><span>Total persentase</span><strong id="pctTotal">100%</strong></div>
+            <p class="form-hint" id="allocationHint">Pastikan total alokasi tepat 100%.</p>
+            <button class="btn btn-primary full" type="submit">Simpan Alokasi</button>
+          </form>
+        </article>
+      </div>
+      <article class="panel"><div class="panel-heading"><div><h3>Rincian Alokasi</h3><p>Perkiraan pembagian dari total dana semester</p></div></div><div id="allocationBreakdown" class="breakdown"></div></article>
+    </section>
+
+    <section class="page" id="transactions">
+      <div class="page-intro"><div><h2>Catat Transaksi Harian</h2><p>Catat setiap pemasukan dan pengeluaran agar saldo selalu terpantau.</p></div></div>
+      <div class="content-grid transaction-grid">
+        <article class="panel">
+          <h3>Tambah Transaksi</h3>
+          <form id="transactionForm" class="form-grid">
+            <label>Jenis transaksi<select id="transactionType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label>
+            <label>Nominal (Rp)<input type="number" id="transactionAmount" min="1" step="1000" placeholder="Contoh: 25000" required /></label>
+            <label>Kategori<select id="transactionCategory"><option>Kebutuhan Pokok</option><option>Keperluan Kuliah</option><option>Transportasi</option><option>Tabungan</option><option>Dana Darurat</option><option>Hiburan</option><option>Lainnya</option></select></label>
+            <label>Tanggal<input type="date" id="transactionDate" required /></label>
+            <label class="full">Keterangan<input type="text" id="transactionNote" placeholder="Contoh: Makan siang" required /></label>
+            <button class="btn btn-primary full" type="submit">＋ Simpan Transaksi</button>
+          </form>
+        </article>
+        <article class="panel quick-tip"><span class="tip-icon">💡</span><h3>Tips Mengelola Dana</h3><p>Catat transaksi segera setelah terjadi. Dengan begitu, perhitungan sisa saldo dan batas aman harian akan lebih akurat.</p><div class="tip-number" id="transactionCount">0</div><small>Transaksi tercatat</small></article>
+      </div>
+      <article class="panel"><div class="panel-heading"><div><h3>Riwayat Transaksi</h3><p>Semua pemasukan dan pengeluaran</p></div><button class="text-btn" id="clearTransactions">Hapus semua riwayat</button></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jenis</th><th>Nominal</th><th></th></tr></thead><tbody id="transactionRows"><tr><td colspan="6" class="empty">Belum ada transaksi.</td></tr></tbody></table></div></article>
+    </section>
+
+    <section class="page" id="reports">
+      <div class="page-intro"><div><h2>Laporan & Evaluasi Keuangan</h2><p>Kenali pola penggunaan dana selama periode semester.</p></div></div>
+      <div class="stats-grid report-stats"><article class="stat-card"><p>Total pemasukan</p><h3 id="reportIncome">Rp0</h3></article><article class="stat-card"><p>Total pengeluaran</p><h3 id="reportExpense">Rp0</h3></article><article class="stat-card"><p>Jumlah transaksi</p><h3 id="reportCount">0</h3></article></div>
+      <div class="content-grid">
+        <article class="panel"><h3>Pengeluaran per Kategori</h3><p class="muted">Persentase berdasarkan transaksi pengeluaran.</p><div id="categoryReport" class="category-report"><p class="empty">Belum ada data pengeluaran.</p></div></article>
+        <article class="panel"><h3>Evaluasi Keuangan</h3><p class="muted">Ringkasan kondisi keuangan saat ini.</p><div id="evaluation" class="evaluation">Tambahkan dana dan transaksi untuk melihat evaluasi.</div></article>
+      </div>
+    </section>
+
+    <section class="page" id="schedule">
+      <div class="page-intro"><div><h2>Jadwal Pencairan Dana</h2><p>Catat informasi pencairan dari pihak akademik atau kemahasiswaan.</p></div></div>
+      <div class="content-grid">
+        <article class="panel"><h3>Tambah Jadwal</h3><form id="scheduleForm" class="form-grid"><label>Tanggal pencairan<input type="date" id="scheduleDate" required /></label><label>Nominal (Rp)<input type="number" id="scheduleAmount" min="0" step="1000" placeholder="Nominal dana" required /></label><label class="full">Keterangan<input type="text" id="scheduleNote" placeholder="Contoh: Pencairan KIP semester ganjil" required /></label><button class="btn btn-primary full" type="submit">Simpan Jadwal</button></form></article>
+        <article class="panel"><h3>Informasi</h3><p class="muted">Jadwal pada halaman ini merupakan catatan pribadi mahasiswa, bukan data resmi dari kampus. Pastikan tanggal dan nominal sesuai informasi akademik.</p><div class="notice">ℹ️ Website ini belum terhubung dengan sistem resmi KIP-Kuliah atau biro akademik.</div></article>
+      </div>
+      <article class="panel"><h3>Daftar Jadwal Pencairan</h3><div id="scheduleList" class="schedule-list"><p class="empty">Belum ada jadwal yang dicatat.</p></div></article>
+    </section>
+
+    <footer>© 2026 KIP-Smart Budgeting App · Prototype Sistem Informasi Mahasiswa</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="welcomeModal">
+    <div class="modal">
+      <div class="brand-mark large">K</div><p class="eyebrow">SELAMAT DATANG</p><h2>Mulai atur dana KIP-Kuliah</h2><p class="muted">Masukkan nama dan total dana semester untuk mengaktifkan perhitungan anggaran.</p>
+      <form id="welcomeForm" class="form-grid"><label>Nama mahasiswa<input id="welcomeName" type="text" placeholder="Nama kamu" required /></label><label>Total dana semester (Rp)<input id="welcomeFund" type="number" min="0" step="1000" placeholder="Contoh: 6000000" required /></label><label>Tanggal mulai semester<input id="welcomeStart" type="date" required /></label><label>Tanggal akhir semester<input id="welcomeEnd" type="date" required /></label><button class="btn btn-primary full" type="submit">Mulai Gunakan Aplikasi</button></form>
+      <small class="modal-foot">Data disimpan di browser perangkat ini (LocalStorage).</small>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
